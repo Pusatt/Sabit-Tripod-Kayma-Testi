@@ -1,0 +1,9 @@
+[project]
+name = "m7lab"
+version = "0.1.0"
+description = "M7 image-based drift verification: laboratory validation tools"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q -p no:cacheprovider"

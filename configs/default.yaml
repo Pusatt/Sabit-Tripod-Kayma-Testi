@@ -1,0 +1,97 @@
+﻿# M7 lab configuration. Keys not listed here keep their built-in defaults (m7lab/config.py).
+paths:
+  raw_dir: Fotolar/CR2
+  jpg_dir: Fotolar/JPG
+  results: results
+
+site:                 # observer location, rounded (affects only sub-0.1 % model terms)
+  lat_deg: 40.0
+  lon_deg: 33.0
+  utc_offset_h: 3.0
+
+camera:
+  model: Canon EOS 600D
+  pixel_um: 4.30      # full-resolution pixel pitch
+  focal_mm_nominal: 75.0
+  exposure_s: 2.0
+  interval_s: 8.0     # intervalometer period
+
+target:               # approximate field centre (hint for plate solving)
+  ra_h: 2.1
+  dec_deg: 22.0
+
+centroid:
+  half: 5             # window half-size in px (window = 2*half+1)
+  iterations: 4       # window re-centring passes
+  threshold_sigma: 2.0  # weights = I - B - t*sigmaB, clipped at 0; null = plain CoG formula
+  saturation: null    # ADU level treated as saturated (null = taken from the file's white level)
+
+sources:              # per-input settings; raw = CR2 half_size green, jpg = camera JPEG green
+  raw:
+    background_box: 64
+    centroid_half: 5
+    min_area: 3
+    edge: 16
+    match_radius_px: 3.0
+    ransac_px: 1.0
+    corr_bin: 2
+  jpg:
+    background_box: 128
+    centroid_half: 7
+    min_area: 4
+    edge: 32
+    match_radius_px: 6.0
+    ransac_px: 2.0
+    corr_bin: 4
+    linearize: true   # inverse sRGB (approximation of the unknown camera tone curve)
+
+hotpix:
+  k: 3.0              # pixel counts as "high" in a frame above B + k*sigma (with 0.5: temporal median > 3 sigma)
+  min_fraction: 0.5   # hot if high in at least this fraction of frames
+  grow: 0             # dilate the mask by this many pixels
+
+detect:
+  k: 5.0              # main detection threshold
+  k_report: [3.0, 5.0, 8.0]
+  max_area: 2000
+  smooth_sigma: 0.0   # 0 = threshold the unfiltered image as specified
+  reject_saturated: true
+  sample_frame: null  # frame index for the detection preview (null = middle frame)
+
+match:
+  reference: middle   # first | middle | <index>
+  max_stars_corr: 300
+  ransac_trials: 400
+  seed: 7
+
+drift:
+  central_fraction: 0.5   # main drift metric uses stars inside the central 50% x 50% box
+
+solve:
+  astap: C:/Program Files/astap/astap_cli.exe
+  database_dir: null      # null = ASTAP default (its own folder)
+  radius_hinted_deg: 10.0
+  radius_unhinted_deg: 180.0
+  max_stars: 500
+  downsample: 0           # 0 = ASTAP auto
+  timeout_s: 180
+  hinted_every: 1         # solve every frame with the RA/Dec hint
+  unhinted_every: 5       # no RA/Dec hint (FOV given) on every 5th frame
+  blind_frames: [0]       # fully blind (-fov 0) attempts
+
+synth:
+  seed: 20261214
+  image_size: 640
+  spacing: 32
+  frames_per_cell: 3
+  background_e: 800.0
+  read_noise_e: 3.0
+  sigmas: [0.8, 1.2, 1.6, 2.4, 3.2]          # PSF sigma in px (larger = defocus)
+  snrs: [5, 7, 10, 15, 20, 30, 50, 100, 200]
+  threshold_variants: [null, 0.0, 1.0, 2.0]  # CoG weighting variants compared in the sweep
+  scenario:           # mimics the half_size real data: trailed stars, known inter-frame shift
+    sigma: 1.2
+    snr: 30
+    trail_px: [0.0, 1.2]
+    shift_px: [0.3, 4.7]
+    n_pairs: 20

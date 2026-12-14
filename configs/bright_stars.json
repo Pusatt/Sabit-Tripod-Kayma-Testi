@@ -1,0 +1,155 @@
+{
+ "source": "SIMBAD via astropy SkyCoord.from_name (Sesame), ICRS, fetched 2026-12-14",
+ "stars": [
+  {
+   "name": "Hamal",
+   "simbad_id": "alf Ari",
+   "ra_deg": 31.793357,
+   "dec_deg": 23.462418
+  },
+  {
+   "name": "Sheratan",
+   "simbad_id": "bet Ari",
+   "ra_deg": 28.660046,
+   "dec_deg": 20.808031
+  },
+  {
+   "name": "Mesarthim",
+   "simbad_id": "gam02 Ari",
+   "ra_deg": 28.382554,
+   "dec_deg": 19.293856
+  },
+  {
+   "name": "Bharani (41 Ari)",
+   "simbad_id": "41 Ari",
+   "ra_deg": 42.495972,
+   "dec_deg": 27.260507
+  },
+  {
+   "name": "Botein",
+   "simbad_id": "del Ari",
+   "ra_deg": 47.907361,
+   "dec_deg": 19.726673
+  },
+  {
+   "name": "eps Ari",
+   "simbad_id": "eps Ari",
+   "ra_deg": 44.803022,
+   "dec_deg": 21.340433
+  },
+  {
+   "name": "zet Ari",
+   "simbad_id": "zet Ari",
+   "ra_deg": 48.72541,
+   "dec_deg": 21.044447
+  },
+  {
+   "name": "35 Ari",
+   "simbad_id": "35 Ari",
+   "ra_deg": 40.862976,
+   "dec_deg": 27.707149
+  },
+  {
+   "name": "39 Ari",
+   "simbad_id": "39 Ari",
+   "ra_deg": 41.977259,
+   "dec_deg": 29.247118
+  },
+  {
+   "name": "lam Ari",
+   "simbad_id": "lam Ari",
+   "ra_deg": 29.482153,
+   "dec_deg": 23.596063
+  },
+  {
+   "name": "eta Ari",
+   "simbad_id": "eta Ari",
+   "ra_deg": 33.200357,
+   "dec_deg": 21.210994
+  },
+  {
+   "name": "the Ari",
+   "simbad_id": "the Ari",
+   "ra_deg": 34.531349,
+   "dec_deg": 19.901175
+  },
+  {
+   "name": "Mothallah",
+   "simbad_id": "alf Tri",
+   "ra_deg": 28.270439,
+   "dec_deg": 29.578819
+  },
+  {
+   "name": "bet Tri",
+   "simbad_id": "bet Tri",
+   "ra_deg": 32.385946,
+   "dec_deg": 34.987297
+  },
+  {
+   "name": "gam Tri",
+   "simbad_id": "gam Tri",
+   "ra_deg": 34.328614,
+   "dec_deg": 33.847197
+  },
+  {
+   "name": "Alrescha",
+   "simbad_id": "alf Psc",
+   "ra_deg": 30.511749,
+   "dec_deg": 2.763761
+  },
+  {
+   "name": "eta Psc",
+   "simbad_id": "eta Psc",
+   "ra_deg": 22.870867,
+   "dec_deg": 15.345832
+  },
+  {
+   "name": "omi Psc",
+   "simbad_id": "omi Psc",
+   "ra_deg": 26.348438,
+   "dec_deg": 9.157751
+  },
+  {
+   "name": "nu Psc",
+   "simbad_id": "nu Psc",
+   "ra_deg": 25.357892,
+   "dec_deg": 5.487612
+  },
+  {
+   "name": "Almach",
+   "simbad_id": "gam And",
+   "ra_deg": 30.974801,
+   "dec_deg": 42.329728
+  },
+  {
+   "name": "Menkar",
+   "simbad_id": "alf Cet",
+   "ra_deg": 45.569888,
+   "dec_deg": 4.089739
+  },
+  {
+   "name": "Mira",
+   "simbad_id": "omi Cet",
+   "ra_deg": 34.836634,
+   "dec_deg": -2.977638
+  },
+  {
+   "name": "15 Tri",
+   "simbad_id": "15 Tri",
+   "ra_deg": 38.945089,
+   "dec_deg": 34.68755
+  },
+  {
+   "name": "pi Psc",
+   "simbad_id": "pi Psc",
+   "ra_deg": 24.274692,
+   "dec_deg": 12.141783
+  },
+  {
+   "name": "rho Psc",
+   "simbad_id": "rho Psc",
+   "ra_deg": 21.563593,
+   "dec_deg": 19.172347
+  }
+ ]
+}

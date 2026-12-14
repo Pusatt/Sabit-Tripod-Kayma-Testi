@@ -1,0 +1,13 @@
+numpy
+scipy
+rawpy
+astropy
+matplotlib
+opencv-python-headless
+scikit-image
+exifread
+pillow
+pyyaml
+pytest
+# validation reference only (not used by the main pipeline)
+sep

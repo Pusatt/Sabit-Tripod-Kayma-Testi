@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pusat'ın Test Ortamı</title>
+<link rel="icon" type="image/png" href="/static/favicon.png">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="bar">
+  <button class="btn btn-quiet" id="howto-open" aria-controls="howto" aria-expanded="false">Nasıl kullanılır</button>
+  <div class="bar-title">
+    <img class="bar-logo" src="/static/logo.png" alt="Orion logosu">
+    <strong>Pusat'ın Test Ortamı</strong>
+  </div>
+  <label class="night">
+    <input type="checkbox" id="night">
+    <span>Gece modu</span>
+  </label>
+</header>
+
+<figure class="plate">
+  <img id="plate-img" src="/api/plate" alt="İlk karenin negatif önizlemesi: koyu noktalar yıldızlar">
+  <figcaption class="plate-label">
+    <span class="plate-name">Koç takımyıldızı</span>
+    <span class="plate-sub">Hamal ile Sheratan arası, batıda alçalan alan</span>
+  </figcaption>
+</figure>
+
+<dl class="facts" id="facts">
+  <div><dt>Kare</dt><dd id="f-frame">…</dd></div>
+  <div><dt>Çekim</dt><dd id="f-time">…</dd></div>
+  <div><dt>Optik</dt><dd id="f-optics">…</dd></div>
+  <div><dt>Veri</dt><dd id="f-data">…</dd></div>
+  <div><dt>Python</dt><dd id="f-python">…</dd></div>
+  <div><dt>ASTAP</dt><dd id="f-astap">…</dd></div>
+</dl>
+
+<main class="work">
+  <section class="steps" aria-labelledby="steps-h">
+    <div class="steps-head">
+      <h2 id="steps-h">Adımlar</h2>
+      <div class="seg" role="radiogroup" aria-label="Kullanılacak veri">
+        <label><input type="radio" name="source" value="raw" checked><span>CR2 (half_size)</span></label>
+        <label><input type="radio" name="source" value="jpg"><span>JPEG</span></label>
+      </div>
+    </div>
+    <ol id="step-list" class="step-list"></ol>
+  </section>
+
+  <section class="out">
+    <div class="console">
+      <div class="console-head">
+        <div class="console-cmd" id="console-cmd">Henüz bir adım çalıştırılmadı.</div>
+        <div class="console-meta">
+          <span id="console-state" class="state"></span>
+          <button class="btn btn-small btn-stop" id="stop" hidden>Durdur</button>
+          <button class="btn btn-small" id="copy-log" disabled>Çıktıyı kopyala</button>
+        </div>
+      </div>
+      <pre id="log" class="log" tabindex="0" aria-live="polite"></pre>
+    </div>
+
+    <div class="results">
+      <div class="results-head">
+        <h2>Çıktılar</h2>
+        <span class="muted">results klasörü</span>
+      </div>
+      <div id="gallery" class="rstages"></div>
+      <ul id="files" class="files"></ul>
+      <p id="results-empty" class="empty">Henüz çıktı yok. Adımları çalıştırdıkça results klasörüne yazılan grafikler ve tablolar burada görünür.</p>
+    </div>
+  </section>
+</main>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="howto" id="howto" aria-labelledby="howto-h" hidden>
+  <div class="howto-head">
+    <h2 id="howto-h">Nasıl kullanılır</h2>
+    <button class="btn btn-quiet" id="howto-close">Kapat</button>
+  </div>
+  <div class="howto-body">
+    <h3>Arayüzü açmak</h3>
+    <p>PowerShell'de proje klasörüne geçip sunucuyu başlatın. Tarayıcı kendiliğinden açılır; açılmazsa <code>http://127.0.0.1:8765</code> adresine gidin.</p>
+    <pre class="cmd"><code>Set-Location "C:\dev\Plate Solving"</code></pre>
+    <pre class="cmd"><code>.\.venv\Scripts\python.exe -m m7lab.ui</code></pre>
+    <p>Kapatmak için o PowerShell penceresinde <kbd>Ctrl</kbd>+<kbd>C</kbd>.</p>
+
+    <h3>İlk kurulum: ASTAP ve G05</h3>
+    <p>Bir kez yapılır. Kurulum programları yönetici onayı ister; varsayılan klasörü (<code>C:\Program Files\astap</code>) değiştirmeyin. G05, 6° ile 20° arası alan yüksekliği için ASTAP'ın kendi seçtiği veritabanıdır; bizim alan yaklaşık 11,4°.</p>
+    <pre class="cmd"><code>New-Item -ItemType Directory -Force "$env:USERPROFILE\Downloads\astap_dl" | Out-Null</code></pre>
+    <pre class="cmd"><code>curl.exe -L -o "$env:USERPROFILE\Downloads\astap_dl\astap_setup.exe" "https://downloads.sourceforge.net/project/astap-program/windows_installer/astap_setup.exe"</code></pre>
+    <pre class="cmd"><code>curl.exe -L -o "$env:USERPROFILE\Downloads\astap_dl\g05_star_database.exe" "https://downloads.sourceforge.net/project/astap-program/star_databases/g05_star_database.exe"</code></pre>
+    <pre class="cmd"><code>curl.exe -L -o "$env:USERPROFILE\Downloads\astap_dl\astap_cli_win64.zip" "https://downloads.sourceforge.net/project/astap-program/windows_installer/astap_command-line_version_win64.zip"</code></pre>
+    <pre class="cmd"><code>Get-ChildItem "$env:USERPROFILE\Downloads\astap_dl" | Select-Object Name,Length</code></pre>
+    <p>Beklenen boyutlar: astap_setup.exe yaklaşık 6,3 MB, g05_star_database.exe yaklaşık 102 MB, astap_cli_win64.zip yaklaşık 0,3 MB. Çok daha küçükse indirilen şey bir web sayfasıdır; aynı dosyaları sourceforge sayfasından tarayıcıyla indirin.</p>
+    <pre class="cmd"><code>Start-Process "$env:USERPROFILE\Downloads\astap_dl\astap_setup.exe" -Wait</code></pre>
+    <pre class="cmd"><code>Start-Process "$env:USERPROFILE\Downloads\astap_dl\g05_star_database.exe" -Wait</code></pre>
+    <pre class="cmd"><code>Expand-Archive -Force "$env:USERPROFILE\Downloads\astap_dl\astap_cli_win64.zip" "C:\dev\Plate Solving\tools\astap_cli"</code></pre>
+    <p>Sonra sayfayı yenileyin: üstteki ASTAP satırında program yolu ve G05 görünmeli. Ayrıntı için 0. adımı çalıştırın.</p>
+
+    <h3>Adımları sırayla çalıştırmak</h3>
+    <p>0'dan 5'e doğru gidin; her adım bir öncekinin çıktısına dayanır. Aynı anda tek adım çalışır. Sıra şöyle: sıcak piksel maskesi, örnek karede tespit, kayma analizi, plate solving. Bu dördünü önce CR2, sonra JPEG seçiliyken çalıştırın; en son raporu bir kez çalıştırın.</p>
+    <p>Yaklaşık süreler (bu dizüstünde): CR2 için maske 1 dk, analiz 3 dk, çözüm 1,5 dk; JPEG için maske 2 dk, analiz 6 dk, çözüm 1 dk.</p>
+    <p>Tüm zinciri tek seferde çalıştırmak isterseniz (yaklaşık 20–25 dk; her adımın çıktısı <code>results\logs</code> klasörüne yazılır):</p>
+    <pre class="cmd"><code>powershell -NoProfile -ExecutionPolicy Bypass -File scripts\run_all.ps1</code></pre>
+    <p>Sonuçların özeti <code>results\report\summary.md</code> dosyasındadır; şekiller aynı klasörde <code>fig_</code> ile başlar.</p>
+
+    <h3>CR2 mi, JPEG mi</h3>
+    <p>Adımlar başlığındaki seçim, sıcak piksel, analiz ve plate solving adımlarının hangi dosyaları kullanacağını belirler. RAW–JPEG karşılaştırması için bu adımları iki seçimle de çalıştırın; rapor adımı ikisini yan yana koyar.</p>
+
+    <h3>Komutu kendiniz çalıştırmak</h3>
+    <p>Her adımın altında arayüzün çalıştırdığı komutun aynısı yazar. Kopyalayıp proje klasöründe açık bir PowerShell penceresine yapıştırırsanız aynı sonucu alırsınız. Arayüz yalnızca bu komutları başlatır, başka bir şey çalıştırmaz.</p>
+
+    <h3>Bir şey ters giderse</h3>
+    <p>Konsoldaki <em>Çıktıyı kopyala</em> düğmesiyle çıktının tamamını kopyalayıp sohbete yapıştırın. Satır seçmeye gerek yok; hata hangi adımda, hangi komutla oluştuysa o da kopyalanır.</p>
+
+    <h3>Süreler hakkında</h3>
+    <p>Konsolda ve raporda görünen süreler bu dizüstünde (Windows 11) ölçülür. Raspberry Pi 3B+ değeri değildir ve raporda öyle sunulmaz.</p>
+  </div>
+</aside>
+
+<script src="/static/explain.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
